@@ -75,10 +75,13 @@ const MyEvents = () => {
         const myCreated = [];
         const myParticipated = [];
 
+        // Add console log to debug
+        console.log("Total events count:", count);
+
         for (let i = 1; i <= count; i++) {
           const event = await contract.events(i);
-
           const image = await fetchImageFromMetadata(event.meta_uri);
+          
           const eventData = {
             id: i,
             name: event.eventName,
@@ -98,11 +101,17 @@ const MyEvents = () => {
           }
         }
 
+        // Add console logs to debug state updates
+        console.log("Setting created events:", myCreated);
+        console.log("Setting participated events:", myParticipated);
+
+        // Update states in sequence
         setCreatedEvents(myCreated);
         setParticipatedEvents(myParticipated);
+        setIsLoading(false);  // Move this here to ensure it happens after state updates
+
       } catch (err) {
         console.error("Error fetching events:", err);
-      } finally {
         setIsLoading(false);
       }
     };
