@@ -1,6 +1,6 @@
 # Victory-Verse
 
-Website link 🔗 victory-verse.vercel.app 
+Website link 🔗 https://doradao-kappa.vercel.app/
 
 # Decentralized Event Rewards Platform 🏆💰
 
